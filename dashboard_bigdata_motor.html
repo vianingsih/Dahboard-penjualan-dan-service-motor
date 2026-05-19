@@ -1,0 +1,149 @@
+
+<h2 class="sr-only">Dashboard Big Data — Perusahaan Motor Nasional</h2>
+
+<div style="padding:1rem 0">
+  <p style="font-size:13px;color:var(--color-text-secondary);margin:0 0 12px">Pilih tampilan analitik:</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem">
+    <button onclick="showTab('penjualan')" id="btn-penjualan" style="font-size:13px;padding:6px 16px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-info);color:var(--color-text-info)">Penjualan Motor</button>
+    <button onclick="showTab('servis')" id="btn-servis" style="font-size:13px;padding:6px 16px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary)">Layanan Servis</button>
+    <button onclick="showTab('stok')" id="btn-stok" style="font-size:13px;padding:6px 16px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary)">Stok Sparepart</button>
+  </div>
+
+  <!-- Tab: Penjualan -->
+  <div id="tab-penjualan">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem">
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px">
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px">Total Unit Terjual</p>
+        <p style="font-size:22px;font-weight:500;margin:0;color:var(--color-text-primary)">18,240</p>
+        <p style="font-size:11px;color:var(--color-text-success);margin:4px 0 0">▲ 12% vs bulan lalu</p>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px">
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px">Total Cabang Aktif</p>
+        <p style="font-size:22px;font-weight:500;margin:0;color:var(--color-text-primary)">347</p>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:4px 0 0">Tersebar 34 provinsi</p>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px">
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px">Model Terlaris</p>
+        <p style="font-size:18px;font-weight:500;margin:0;color:var(--color-text-primary)">BeAT Series</p>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:4px 0 0">4.210 unit bulan ini</p>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px">
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px">Pendapatan</p>
+        <p style="font-size:18px;font-weight:500;margin:0;color:var(--color-text-primary)">Rp 364 M</p>
+        <p style="font-size:11px;color:var(--color-text-success);margin:4px 0 0">▲ 8.5% vs bulan lalu</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div>
+        <p style="font-size:13px;font-weight:500;margin:0 0 10px;color:var(--color-text-primary)">Penjualan 6 Bulan Terakhir</p>
+        <div style="position:relative;height:200px"><canvas id="chartPenjualan" role="img" aria-label="Grafik penjualan motor 6 bulan terakhir">Data penjualan bulanan dari Januari hingga Juni.</canvas></div>
+      </div>
+      <div>
+        <p style="font-size:13px;font-weight:500;margin:0 0 10px;color:var(--color-text-primary)">Distribusi Model Motor</p>
+        <div style="position:relative;height:200px"><canvas id="chartModel" role="img" aria-label="Diagram distribusi penjualan per model motor">Distribusi model: BeAT, Vario, PCX, CB150R, Scoopy.</canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: Servis -->
+  <div id="tab-servis" style="display:none">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem">
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px">
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px">Total WO Servis/Bulan</p>
+        <p style="font-size:22px;font-weight:500;margin:0">54,320</p>
+        <p style="font-size:11px;color:var(--color-text-success);margin:4px 0 0">▲ 7% vs bulan lalu</p>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px">
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px">Rata-rata Waktu Servis</p>
+        <p style="font-size:22px;font-weight:500;margin:0">47 mnt</p>
+        <p style="font-size:11px;color:var(--color-text-warning);margin:4px 0 0">▼ target 45 mnt</p>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px">
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px">Kepuasan Pelanggan</p>
+        <p style="font-size:22px;font-weight:500;margin:0">4.3 / 5</p>
+        <p style="font-size:11px;color:var(--color-text-success);margin:4px 0 0">▲ 0.2 poin</p>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:13px;font-weight:500;margin:0 0 10px">Jenis Servis Terbanyak</p>
+      <div style="position:relative;height:220px"><canvas id="chartServis" role="img" aria-label="Grafik jenis servis terbanyak">Jenis servis: ganti oli, tune-up, rem, ban, kelistrikan.</canvas></div>
+    </div>
+  </div>
+
+  <!-- Tab: Stok -->
+  <div id="tab-stok" style="display:none">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem">
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px">
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px">SKU Sparepart</p>
+        <p style="font-size:22px;font-weight:500;margin:0">12,840</p>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:4px 0 0">Seluruh cabang</p>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px">
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px">Item Stok Kritis</p>
+        <p style="font-size:22px;font-weight:500;margin:0;color:var(--color-text-danger)">238</p>
+        <p style="font-size:11px;color:var(--color-text-danger);margin:4px 0 0">Perlu reorder segera</p>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px">
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px">Nilai Inventori</p>
+        <p style="font-size:22px;font-weight:500;margin:0">Rp 89 M</p>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:4px 0 0">Total seluruh gudang</p>
+      </div>
+    </div>
+    <p style="font-size:13px;font-weight:500;margin:0 0 10px">10 Sparepart dengan Perputaran Tertinggi</p>
+    <div style="position:relative;height:260px"><canvas id="chartStok" role="img" aria-label="Grafik 10 sparepart dengan perputaran tertinggi">Data perputaran sparepart per bulan.</canvas></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+let charts = {};
+const isDark = matchMedia('(prefers-color-scheme:dark)').matches;
+const grid = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)';
+const tick = isDark ? '#888' : '#888';
+
+function showTab(name) {
+  ['penjualan','servis','stok'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t===name?'block':'none';
+    const b = document.getElementById('btn-'+t);
+    b.style.background = t===name?'var(--color-background-info)':'transparent';
+    b.style.color = t===name?'var(--color-text-info)':'var(--color-text-secondary)';
+  });
+  if(name==='penjualan') initPenjualan();
+  if(name==='servis') initServis();
+  if(name==='stok') initStok();
+}
+
+function initPenjualan() {
+  if(charts.p1) return;
+  charts.p1 = new Chart(document.getElementById('chartPenjualan'),{
+    type:'line',
+    data:{labels:['Jan','Feb','Mar','Apr','Mei','Jun'],datasets:[{label:'Unit Terjual',data:[14200,15100,16400,15800,17200,18240],borderColor:'#185FA5',backgroundColor:'rgba(24,95,165,0.1)',tension:0.4,fill:true,pointBackgroundColor:'#185FA5'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:grid},ticks:{color:tick,font:{size:11}}},y:{grid:{color:grid},ticks:{color:tick,font:{size:11},callback:v=>v.toLocaleString()}}}}
+  });
+  charts.p2 = new Chart(document.getElementById('chartModel'),{
+    type:'doughnut',
+    data:{labels:['BeAT','Vario','PCX','CB150R','Scoopy'],datasets:[{data:[4210,3850,2900,2100,1980],backgroundColor:['#185FA5','#0F6E56','#854F0B','#993C1D','#533AB7'],borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false}}}
+  });
+}
+function initServis() {
+  if(charts.s1) return;
+  charts.s1 = new Chart(document.getElementById('chartServis'),{
+    type:'bar',
+    data:{labels:['Ganti Oli','Tune-Up','Servis Rem','Ganti Ban','Kelistrikan','Overhaul'],datasets:[{label:'Work Order',data:[22400,14100,8200,5400,2900,1320],backgroundColor:'#0F6E56'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:grid},ticks:{color:tick,font:{size:11}}},y:{grid:{color:grid},ticks:{color:tick,font:{size:11},callback:v=>v.toLocaleString()}}}}
+  });
+}
+function initStok() {
+  if(charts.k1) return;
+  const labels=['Oli Mesin','Filter Oli','Kampas Rem','Busi','V-Belt','Rantai','Aki','Filter Udara','Shock Absorber','Lampu LED'];
+  const data=[8420,7100,6300,5980,5200,4700,3900,3600,2800,2400];
+  charts.k1 = new Chart(document.getElementById('chartStok'),{
+    type:'bar',
+    indexAxis:'y',
+    data:{labels,datasets:[{label:'Unit/Bulan',data,backgroundColor:'#854F0B'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:grid},ticks:{color:tick,font:{size:11},callback:v=>v.toLocaleString()}},y:{grid:{display:false},ticks:{color:tick,font:{size:11}}}}}
+  });
+}
+initPenjualan();
+</script>
